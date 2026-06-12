@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@theme {
+  --color-f1-red: #e10600;
+  --color-f1-dark: #0a0a0a;
+  --color-f1-card: #141414;
+  --color-f1-card-hover: #1a1a1a;
+  --color-f1-border: #2a2a2a;
+  --color-f1-accent: #e10600;
+  --color-f1-green: #00d26a;
+  --color-f1-yellow: #ffc107;
+  --color-f1-blue: #00a3e0;
+  --color-f1-purple: #9b59b6;
+  --color-f1-orange: #ff6b35;
+  --color-f1-cyan: #00e5ff;
+  --color-f1-text: #ffffff;
+  --color-f1-text-dim: #888888;
+  --color-f1-text-muted: #555555;
+  --font-family-orbitron: 'Orbitron', sans-serif;
+  --font-family-inter: 'Inter', sans-serif;
+  --font-family-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #050505;
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+@keyframes pulse-red {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+@keyframes slide-in {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 5px rgba(225, 6, 0, 0.3); }
+  50% { box-shadow: 0 0 20px rgba(225, 6, 0, 0.6); }
+}
+
+@keyframes car-dot-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.4); }
+}
+
+.animate-pulse-red {
+  animation: pulse-red 1.5s ease-in-out infinite;
+}
+
+.animate-slide-in {
+  animation: slide-in 0.4s ease-out;
+}
+
+.animate-glow {
+  animation: glow 2s ease-in-out infinite;
+}
+
+.animate-car-dot {
+  animation: car-dot-pulse 1s ease-in-out infinite;
+}
+
+.glass-card {
+  background: linear-gradient(135deg, rgba(20, 20, 20, 0.95), rgba(10, 10, 10, 0.98));
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(20px);
+}
+
+.live-badge {
+  animation: pulse-red 1.5s ease-in-out infinite;
+}
+
+.track-glow {
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.15));
+}
+
+.team-stripe {
+  position: relative;
+}
+
+.team-stripe::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--team-color, #e10600);
+  border-radius: 2px;
+}
